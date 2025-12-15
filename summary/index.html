@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Q&A Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Student <span>Q&A</span> Hub</h1>
+            </div>
+            <div class="subtitle">Ask questions, get summaries - Your academic assistant</div>
+            <div class="university-badge">
+                <i class="fas fa-university"></i>
+                <span>University Edition</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel: Question Input -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> Ask Your Question</h2>
+                    <p class="section-subtitle">Type your academic question below</p>
+                </div>
+                
+                <div class="input-container">
+                    <textarea id="questionInput" placeholder="Type your question here... 
+Example: 'Can you explain the difference between mitosis and meiosis?' 
+Or: 'What are the main causes of World War I?'"></textarea>
+                    
+                    <div class="input-footer">
+                        <div class="char-count">
+                            <span id="charCount">0</span>/500 characters
+                        </div>
+                        <button id="submitBtn" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Question
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-examples">
+                    <h3><i class="fas fa-lightbulb"></i> Example Questions</h3>
+                    <div class="examples-container">
+                        <div class="example" data-example="What is the significance of the Krebs cycle in cellular respiration?">
+                            <i class="fas fa-dna"></i> Biology
+                        </div>
+                        <div class="example" data-example="Explain Newton's laws of motion with practical examples.">
+                            <i class="fas fa-atom"></i> Physics
+                        </div>
+                        <div class="example" data-example="How does supply and demand affect market equilibrium?">
+                            <i class="fas fa-chart-line"></i> Economics
+                        </div>
+                        <div class="example" data-example="What are the key themes in Shakespeare's Hamlet?">
+                            <i class="fas fa-book-open"></i> Literature
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Answers Display -->
+            <section class="output-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Question Summary</h2>
+                    <p class="section-subtitle">Your summarized answer will appear here</p>
+                </div>
+                
+                <div class="output-container">
+                    <div class="output-placeholder" id="outputPlaceholder">
+                        <i class="fas fa-comment-dots"></i>
+                        <h3>Your summary will appear here</h3>
+                        <p>Ask a question using the input box or try one of the examples!</p>
+                    </div>
+                    
+                    <div class="output-content hidden" id="outputContent">
+                        <div class="question-display">
+                            <div class="question-header">
+                                <i class="fas fa-user-graduate"></i>
+                                <h3 id="displayedQuestion">Your question will appear here</h3>
+                            </div>
+                            <div class="question-meta">
+                                <span class="question-time" id="questionTime">Just now</span>
+                                <span class="question-subject" id="questionSubject">General</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-container">
+                            <div class="summary-header">
+                                <i class="fas fa-file-alt"></i>
+                                <h4>Summary</h4>
+                            </div>
+                            <div class="summary-content" id="summaryContent">
+                                Your summarized answer will appear here.
+                            </div>
+                        </div>
+                        
+                        <div class="summary-details">
+                            <div class="detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-clock"></i> Time Saved:
+                                </div>
+                                <div class="detail-value" id="timeSaved">~15 minutes</div>
+                            </div>
+                            <div class="detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-brain"></i> Key Concepts:
+                                </div>
+                                <div class="detail-value" id="keyConcepts">3</div>
+                            </div>
+                            <div class="detail">
+                                <div class="detail-label">
+                                    <i class="fas fa-language"></i> Readability:
+                                </div>
+                                <div class="detail-value" id="readability">Student-friendly</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="copyBtn" class="action-btn" disabled>
+                        <i class="fas fa-copy"></i> Copy Summary
+                    </button>
+                    <button id="newQuestionBtn" class="action-btn" disabled>
+                        <i class="fas fa-plus-circle"></i> New Question
+                    </button>
+                    <button id="saveBtn" class="action-btn" disabled>
+                        <i class="fas fa-bookmark"></i> Save
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Chat History Section -->
+        <section class="history-section">
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Recent Questions</h2>
+                <p class="section-subtitle">Your previous questions and summaries</p>
+            </div>
+            
+            <div class="history-container">
+                <div class="history-item">
+                    <div class="history-question">
+                        <i class="fas fa-question"></i>
+                        <p>What are the main principles of microeconomics?</p>
+                    </div>
+                    <div class="history-summary">
+                        <i class="fas fa-file-alt"></i>
+                        <p>Microeconomics studies individual decision-making...</p>
+                    </div>
+                    <div class="history-date">Today, 10:30 AM</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-question">
+                        <i class="fas fa-question"></i>
+                        <p>Explain the process of photosynthesis</p>
+                    </div>
+                    <div class="history-summary">
+                        <i class="fas fa-file-alt"></i>
+                        <p>Photosynthesis converts light energy to chemical energy...</p>
+                    </div>
+                    <div class="history-date">Yesterday, 2:15 PM</div>
+                </div>
+                <div class="history-item">
+                    <div class="history-question">
+                        <i class="fas fa-question"></i>
+                        <p>What caused the French Revolution?</p>
+                    </div>
+                    <div class="history-summary">
+                        <i class="fas fa-file-alt"></i>
+                        <p>The French Revolution (1789-1799) was caused by...</p>
+                    </div>
+                    <div class="history-date">Mar 12, 4:45 PM</div>
+                </div>
+            </div>
+            
+            <div class="history-footer">
+                <button id="clearHistoryBtn" class="clear-btn">
+                    <i class="fas fa-trash-alt"></i> Clear History
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p><i class="fas fa-code"></i> Built for University Students</p>
+                <p class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a> |
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a> |
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                </p>
+                <p class="footer-note">
+                    <i class="fas fa-lightbulb"></i> Remember: This tool summarizes questions to aid learning, not replace it!
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Summary copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
